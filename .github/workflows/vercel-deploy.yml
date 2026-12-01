@@ -188,9 +188,9 @@ jobs:
         if: steps.cfg.outputs.ready == 'true'
         run: |
           if [ "$REMOTE_BUILD" = "true" ]; then
-            URL="$(vercel deploy $PROD_FLAG --meta actor="$GITHUB_ACTOR" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN")"
+            URL="$(vercel deploy --archive=tgz $PROD_FLAG --meta actor="$GITHUB_ACTOR" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN")"
           else
-            URL="$(vercel deploy --prebuilt $PROD_FLAG --meta actor="$GITHUB_ACTOR" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN")"
+            URL="$(vercel deploy --prebuilt --archive=tgz $PROD_FLAG --meta actor="$GITHUB_ACTOR" --scope "$VERCEL_SCOPE" --token "$VERCEL_TOKEN")"
           fi
           echo "Deployed ($VERCEL_ENV): $URL"
           echo "url=$URL" >> "$GITHUB_OUTPUT"
