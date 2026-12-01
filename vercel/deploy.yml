@@ -1,4 +1,6 @@
-# Copy this file to .github/workflows/deploy.yml in any DevConex Next.js site repo.
+# Caller for the shared Vercel deploy. A DevConex Next.js site puts this at .github/workflows/deploy.yml.
+# The deploy steps live in DevConex-Tech-Solutions/ci-workflows (.github/workflows/vercel-deploy.yml);
+# this file only sets the triggers. Source: ci-workflows/vercel/deploy.yml.
 # No secrets to set. The shared workflow reads the Vercel token from AWS on its own.
 #
 # Automatic: push to main -> production, pull request -> preview.
