@@ -4,9 +4,9 @@ Shared GitHub Actions for DevConex repos. One reusable workflow deploys the call
 
 ## Layout
 
-- `.github/workflows/vercel-deploy.yml`: the reusable workflow
-- `examples/deploy.yml`: caller file, copy to `.github/workflows/deploy.yml` in a site repo
-- `examples/vercel.json`: Next.js config, copy to the site repo root
+- `.github/workflows/vercel-deploy.yml`: the reusable workflow. It must stay in `.github/workflows/`, because GitHub only lets other repos call workflows from there.
+- `vercel/deploy.yml`: the caller file a site repo puts at `.github/workflows/deploy.yml`. It holds only the triggers and one `uses:` line, so every deploy step stays here.
+- `vercel/vercel.json`: Next.js config for the site repo root
 - `aws/setup.sh`: one-time AWS setup (OIDC provider, IAM role, SSM parameter)
 
 ## Where the secrets come from
@@ -24,7 +24,9 @@ Shared GitHub Actions for DevConex repos. One reusable workflow deploys the call
 
 ## Add a site
 
-Copy `examples/deploy.yml` to `.github/workflows/deploy.yml` and `examples/vercel.json` to the repo root. Push to `main`.
+Put `vercel/deploy.yml` at `.github/workflows/deploy.yml` and `vercel/vercel.json` at the repo root. Push to `main`.
+
+A site repo needs its own `deploy.yml`, because GitHub only starts workflows from files in that repo. The file only calls `vercel-deploy.yml@v1`, so changes to the deploy steps here reach every site once `v1` is moved, with no edits in the site repos.
 
 ## Notes
 
